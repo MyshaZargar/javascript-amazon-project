@@ -72,7 +72,9 @@ export class Appliance extends Product{
 export let products = [];
 
 export function loadProductsFetch(){
-  const promise = fetch('https://supersimplebackend.dev/products').then(response => {
+  const promise = fetch(
+    'https://supersimplebackend.dev/products'
+  ).then(response => {
     return response.json();
   }).then(productData => {
     products = productData.map(productDetails => {
@@ -85,6 +87,8 @@ export function loadProductsFetch(){
     return new Product(productDetails);
     });
     console.log('laod products');
+  }).catch(error => {
+    console.log('Unexpected error. Please try again later');
   });
   return promise;
 }
@@ -110,9 +114,15 @@ export function loadProducts(fun) {
     console.log('load products');
     fun();
   });
+
+  xhr.addEventListener('error', () => {
+  console.log('Unexpected error.');
+  });
+
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
+
 
 
 /*
